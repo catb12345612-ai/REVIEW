@@ -3,54 +3,63 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rate Us 5 Stars</title>
+    <title>Rate Al Gani's Ali Bhai Biryani 5 Stars</title>
     <style>
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             background-color: #f8f9fa;
             color: #202124;
             text-align: center;
-            padding: 20px;
+            padding: 15px;
             margin: 0;
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 100vh;
+            min-height: 100vh;
         }
         .card {
             background: #ffffff;
-            padding: 30px 20px;
+            padding: 20px 15px;
             border-radius: 16px;
             box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-            max-width: 380px;
+            max-width: 440px;
             width: 100%;
+            box-sizing: border-box;
         }
-        h1 { font-size: 22px; color: #1a73e8; margin-top: 0; }
-        p { color: #5f6368; font-size: 14px; margin-bottom: 20px; line-height: 1.4; }
-        .review-box {
-            background: #f1f3f4;
-            padding: 12px 15px;
-            border-radius: 8px;
-            font-style: italic;
-            color: #3c4043;
-            margin-bottom: 20px;
+        h1 { font-size: 20px; color: #1a73e8; margin-top: 0; margin-bottom: 5px; }
+        p { color: #5f6368; font-size: 13px; margin-bottom: 15px; line-height: 1.4; }
+        .scroll-container {
+            max-height: 400px;
+            overflow-y: auto;
             text-align: left;
+            padding-right: 5px;
+            margin-bottom: 15px;
+        }
+        .review-option {
+            background: #f1f3f4;
+            padding: 12px 14px;
+            border-radius: 8px;
+            color: #3c4043;
+            margin-bottom: 12px;
             border-left: 4px solid #1a73e8;
-            font-size: 14px;
+            font-size: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .review-text {
+            line-height: 1.4;
         }
         .btn {
             background-color: #1a73e8;
             color: white;
             border: none;
-            padding: 14px;
-            font-size: 16px;
+            padding: 8px 12px;
+            font-size: 11px;
             font-weight: 600;
-            border-radius: 8px;
+            border-radius: 6px;
             cursor: pointer;
-            width: 100%;
-            text-decoration: none;
-            display: block;
-            box-sizing: border-box;
+            align-self: flex-end;
         }
         .success {
             color: #137333;
@@ -64,23 +73,81 @@
 <body>
     <div class="card">
         <h1>Rate Us ⭐⭐⭐⭐⭐</h1>
-        <p>Tap the button below to copy our review and open Google instantly:</p>
+        <p>Choose a detailed review below, tap copy & open Google:</p>
         
-        <div class="review-box" id="reviewText">
-            Amazing service and wonderful experience! Highly recommended.
+        <div class="scroll-container">
+            <div class="review-option">
+                <span class="review-text">"Absolute heaven for biryani lovers! Al Gani's Ali Bhai Biryani serves the most aromatic, perfectly spiced biryani in town. The meat is tender and juicy, and pairing it with their special hot chai afterwards is a complete mood. Highly recommended!"</span>
+                <button class="btn" onclick="copyAndOpen(this)">Copy & Open</button>
+            </div>
+
+            <div class="review-option">
+                <span class="review-text">"If you are looking for authentic taste and rich flavors, Al Gani's Ali Bhai Biryani is the ultimate spot. Their bagara rice with gravy is simply out of this world, and the biryani quality is consistently superb every single time I visit."</span>
+                <button class="btn" onclick="copyAndOpen(this)">Copy & Open</button>
+            </div>
+
+            <div class="review-option">
+                <span class="review-text">"An amazing place with a fantastic menu! Apart from their legendary biryani, their fast food items and snacks are super delicious. Everything is fresh, flavorful, and served hot. A must-visit place for foodies!"</span>
+                <button class="btn" onclick="copyAndOpen(this)">Copy & Open</button>
+            </div>
+
+            <div class="review-option">
+                <span class="review-text">"Al Gani's Ali Bhai Biryani never disappoints! The rich aroma of their biryani hits you from blocks away. Their bagara rice is flavorful and goes perfectly with their special dishes. Plus, their hot evening chai is the best way to wrap up a meal."</span>
+                <button class="btn" onclick="copyAndOpen(this)">Copy & Open</button>
+            </div>
+
+            <div class="review-option">
+                <span class="review-text">"Top-notch taste and great portion sizes! The biryani here has that authentic, traditional dum flavor that is hard to find anywhere else. The fast food options are also very tasty and prepared fresh. Five stars for the amazing food and service!"</span>
+                <button class="btn" onclick="copyAndOpen(this)">Copy & Open</button>
+            </div>
+
+            <div class="review-option">
+                <span class="review-text">"Hands down the best biryani spot around! The rice is long-grained and fragrant, loaded with tender pieces of meat and rich spices. Their bagara rice and fast food items are equally delicious. Great service and pocket-friendly prices too!"</span>
+                <button class="btn" onclick="copyAndOpen(this)">Copy & Open</button>
+            </div>
+
+            <div class="review-option">
+                <span class="review-text">"Came here on a friend's recommendation and I was blown away by the taste. Al Gani's Ali Bhai Biryani serves mouth-watering biryani that leaves you craving for more. Finishing off with their special tea makes the experience complete perfection."</span>
+                <button class="btn" onclick="copyAndOpen(this)">Copy & Open</button>
+            </div>
+
+            <div class="review-option">
+                <span class="review-text">"The quality of food at Al Gani's Ali Bhai Biryani is exceptional. Whether it's their signature biryani, flavorful bagara rice, or quick fast-food bites, everything tastes homemade and fresh. The hygiene and quick service are big pluses!"</span>
+                <button class="btn" onclick="copyAndOpen(this)">Copy & Open</button>
+            </div>
+
+            <div class="review-option">
+                <span class="review-text">"Unmatched flavors and incredible hospitality! The biryani is cooked to absolute perfection with balanced spices. I also tried their fast food items and was thoroughly impressed. Don't forget to grab a cup of their special tea before you leave!"</span>
+                <button class="btn" onclick="copyAndOpen(this)">Copy & Open</button>
+            </div>
+
+            <div class="review-option">
+                <span class="review-text">"A legendary taste that keeps me coming back! Al Gani's Ali Bhai Biryani is my go-to place whenever I want authentic, soul-satisfying food. Their bagara rice, spicy curries, and brilliant chai make it a complete culinary treat."</span>
+                <button class="btn" onclick="copyAndOpen(this)">Copy & Open</button>
+            </div>
+
+            <div class="review-option">
+                <span class="review-text">"Fantastic food and wonderful atmosphere! The biryani is rich, aromatic, and cooked with authentic spices that melt in your mouth. Their fast food selection is also great for quick evening snacks. Highly satisfied!"</span>
+                <button class="btn" onclick="copyAndOpen(this)">Copy & Open</button>
+            </div>
+
+            <div class="review-option">
+                <span class="review-text">"Every single dish at Al Gani's Ali Bhai Biryani is packed with flavor. The biryani is wonderfully spiced, the bagara rice is fragrant, and the tea is refreshing. It's the ultimate destination for anyone who loves great food!"</span>
+                <button class="btn" onclick="copyAndOpen(this)">Copy & Open</button>
+            </div>
         </div>
 
-        <button class="btn" onclick="copyAndOpen()">Copy Review & Open Google</button>
         <div class="success" id="successMsg">✓ Copied! Redirecting to Google...</div>
     </div>
 
     <script>
-        function copyAndOpen() {
-            const text = document.getElementById("reviewText").innerText;
+        function copyAndOpen(button) {
+            const text = button.previousElementSibling.innerText;
             navigator.clipboard.writeText(text).then(() => {
                 document.getElementById("successMsg").style.display = "block";
                 setTimeout(() => {
-                    window.location.href = "https://www.google.com/maps/place/FATIMA+Bridal+Collections/@17.2479826,80.1409642,696m/data=!3m1!1e3!4m8!3m7!1s0x3a34593f45b9986f:0x8466aa43e3d39b89!8m2!3d17.2480156!4d80.1409738!9m1!1b1!16s%2Fg%2F11rwwd48lx?entry=ttu&g_ep=EgoyMDI2MDgyNi4wIKXMDSoASAFQAw%3D%3D";
+                    // PASTE YOUR LONG GOOGLE MAPS LINK HERE INSIDE THE QUOTES
+                    window.location.href = "https://maps.app.goo.gl/AsHfKN8tuNS7Hr4w7";
                 }, 600);
             });
         }
