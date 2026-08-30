@@ -3,30 +3,86 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Review Us</title>
+    <title>Rate Us 5 Stars</title>
     <style>
-        body { font-family: sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; background: #f0f2f5; text-align: center; padding: 20px; }
-        .box { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); max-width: 400px; width: 100%; }
-        h2 { color: #202124; }
-        p { color: #5f6368; }
-        .text { margin: 20px 0; padding: 15px; background: #f8f9fa; border-left: 4px solid #4285F4; font-style: italic; text-align: left; }
-        button { background: #4285F4; color: white; border: none; padding: 15px; font-size: 16px; font-weight: bold; border-radius: 8px; cursor: pointer; width: 100%; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #f8f9fa;
+            color: #202124;
+            text-align: center;
+            padding: 20px;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .card {
+            background: #ffffff;
+            padding: 30px 20px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            max-width: 380px;
+            width: 100%;
+        }
+        h1 { font-size: 22px; color: #1a73e8; margin-top: 0; }
+        p { color: #5f6368; font-size: 14px; margin-bottom: 20px; line-height: 1.4; }
+        .review-box {
+            background: #f1f3f4;
+            padding: 12px 15px;
+            border-radius: 8px;
+            font-style: italic;
+            color: #3c4043;
+            margin-bottom: 20px;
+            text-align: left;
+            border-left: 4px solid #1a73e8;
+            font-size: 14px;
+        }
+        .btn {
+            background-color: #1a73e8;
+            color: white;
+            border: none;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            text-decoration: none;
+            display: block;
+            box-sizing: border-box;
+        }
+        .success {
+            color: #137333;
+            font-size: 13px;
+            margin-top: 10px;
+            display: none;
+            font-weight: 500;
+        }
     </style>
 </head>
 <body>
-    <div class="box">
-        <h2>Thanks for visiting!</h2>
-        <p>Click below to copy your review and open Google.</p>
-        <div class="text" id="rev">"Amazing service and wonderful experience! Highly recommended."</div>
-        <button onclick="go()">Copy & Open Google</button>
+    <div class="card">
+        <h1>Rate Us ⭐⭐⭐⭐⭐</h1>
+        <p>Tap the button below to copy our review and open Google instantly:</p>
+        
+        <div class="review-box" id="reviewText">
+            Amazing service and wonderful experience! Highly recommended.
+        </div>
+
+        <button class="btn" onclick="copyAndOpen()">Copy Review & Open Google</button>
+        <div class="success" id="successMsg">✓ Copied! Redirecting to Google...</div>
     </div>
+
     <script>
-        const link = "https://maps.app.goo.gl/W37aU1typK4gJFc86";
-        const text = "Amazing service and wonderful experience! Highly recommended.";
-        function go() {
+        function copyAndOpen() {
+            const text = document.getElementById("reviewText").innerText;
             navigator.clipboard.writeText(text).then(() => {
-                setTimeout(() => { window.location.href = link; }, 300);
-            }).catch(() => { window.location.href = link; });
+                document.getElementById("successMsg").style.display = "block";
+                setTimeout(() => {
+                    window.location.href = "https://www.google.com/maps/place/FATIMA+Bridal+Collections/@17.2479826,80.1409642,696m/data=!3m1!1e3!4m8!3m7!1s0x3a34593f45b9986f:0x8466aa43e3d39b89!8m2!3d17.2480156!4d80.1409738!9m1!1b1!16s%2Fg%2F11rwwd48lx?entry=ttu&g_ep=EgoyMDI2MDgyNi4wIKXMDSoASAFQAw%3D%3D";
+                }, 600);
+            });
         }
     </script>
 </body>
