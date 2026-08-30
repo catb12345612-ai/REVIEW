@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Review Us</title>
+    <style>
+        body { font-family: sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; background: #f0f2f5; text-align: center; padding: 20px; }
+        .box { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); max-width: 400px; width: 100%; }
+        h2 { color: #202124; }
+        p { color: #5f6368; }
+        .text { margin: 20px 0; padding: 15px; background: #f8f9fa; border-left: 4px solid #4285F4; font-style: italic; text-align: left; }
+        button { background: #4285F4; color: white; border: none; padding: 15px; font-size: 16px; font-weight: bold; border-radius: 8px; cursor: pointer; width: 100%; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>Thanks for visiting!</h2>
+        <p>Click below to copy your review and open Google.</p>
+        <div class="text" id="rev">"Amazing service and wonderful experience! Highly recommended."</div>
+        <button onclick="go()">Copy & Open Google</button>
+    </div>
+    <script>
+        const link = "https://maps.app.goo.gl/W37aU1typK4gJFc86";
+        const text = "Amazing service and wonderful experience! Highly recommended.";
+        function go() {
+            navigator.clipboard.writeText(text).then(() => {
+                setTimeout(() => { window.location.href = link; }, 300);
+            }).catch(() => { window.location.href = link; });
+        }
+    </script>
+</body>
+</html>
